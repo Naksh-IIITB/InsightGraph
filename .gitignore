@@ -1,0 +1,11 @@
+.superpowers/
+.venv/
+.venv-py39/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+*.py[cod]
+.DS_Store
+data/
+data_eval/
+InsightGraph-dist.zip
