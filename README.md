@@ -6,6 +6,10 @@ people, companies, and concepts it mentions into an interactive knowledge graph,
 you hold multi-turn conversations grounded in **both** the graph structure and the document
 text. Everything runs on-device via [Ollama](https://ollama.com) — no cloud APIs.
 
+![InsightGraph answering a question whose answer spans two documents](docs/app.png)
+
+*The evaluation documents loaded in the app. They describe invented companies and people.*
+
 ## Quick start
 
 **Prerequisites:** [Python 3.11+](https://www.python.org/downloads/) and
@@ -55,9 +59,9 @@ chunks — *content*) with **graph retrieval** (neighbors of entities linked in 
 *structure*) → `PromptBuilder` assembles the graph facts, chunks, history, and question into
 one grounded prompt → `Answerer` calls the LLM and returns the answer plus citations.
 
-Fusing the graph with the vector store *before* the model sees anything is the intellectual
-core: it answers relationship questions spanning multiple documents ("who designed the GDPR
-framework that Acme adopted?") that plain vector RAG can miss.
+The idea behind using both is that links in the graph can connect facts from different documents
+("who designed the GDPR framework that Acme adopted?"). See [Result](#result) for how that has
+tested so far.
 
 ## Architecture
 
@@ -89,5 +93,29 @@ The evaluation ingests 14 short documents about invented companies in
 Every question is asked with the knowledge graph and again with vector search only, so the
 result shows whether the graph helps. Answers and scores are saved to `results/gold_qa.json`.
 
-**No score is published yet.** This is also a small test that passes an answer if it contains
-the expected keyword, so treat any score as a check on the pipeline and not as a benchmark.
+### Result
+
+Llama 3.1 8B, one run on 1 January 2027:
+
+| Questions | Graph + vector | Vector only |
+| --- | --- | --- |
+| Answered by one document | 6 / 6 | 6 / 6 |
+| Needing two documents | 2 / 3 | 3 / 3 |
+| Not answerable from the documents | 2 / 2 | 2 / 2 |
+| **Total** | **10 / 11** | **11 / 11** |
+
+**The graph did not help on this test.** Its one miss was "Who leads Project Northstar?": it
+answered "the head of Acme's privacy team", which is true, but did not go on to name her. With
+one run and 11 questions, a difference of one is too small to say that either method is better.
+
+What this points to next:
+
+- **A harder test.** With 14 short documents, vector search alone finds the right passages. The
+  graph has more room to help on a larger collection with longer chains of facts.
+- **Fewer graph facts per question.** Following links two steps out from a central company pulls
+  in most of the graph. It also makes the app list nearly every document as a source, as the
+  screenshot shows.
+
+A question passes if its answer contains the expected keyword, so read the
+[saved answers](results/gold_qa.json) as well as the score. To repeat the run without using your
+own computer, start the "Gold evaluation" workflow from the Actions tab.
