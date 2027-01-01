@@ -2,6 +2,7 @@
 import hashlib
 import json
 
+from insightgraph import config
 from tests.eval import gold_qa
 
 
@@ -73,4 +74,4 @@ def test_vector_only_run_gets_no_graph_facts(tmp_path):
 
 
 def test_vector_search_cannot_simply_return_every_document():
-    assert len(_documents()) > 2 * gold_qa.config.TOP_K
+    assert len(_documents()) > 2 * config.TOP_K
