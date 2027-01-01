@@ -1,10 +1,11 @@
 name: Gold evaluation
 
 # Runs the real models on a GitHub server. Slow, because it has no GPU.
-on:
-  workflow_dispatch:
-  push:
-    paths: [".github/workflows/evaluation.yml", "tests/eval/**"]
+# Start it from the Actions tab. It saves the score and a screenshot to main.
+on: workflow_dispatch
+
+permissions:
+  contents: write
 
 jobs:
   evaluate:
@@ -32,12 +33,13 @@ jobs:
         run: |
           PYTHONPATH=. streamlit run insightgraph/ui/app.py --server.headless true >app.log 2>&1 &
           until curl -sf http://localhost:8501 >/dev/null; do sleep 1; done
-          python tests/eval/app_screenshot.py app.png || { cat app.log; exit 1; }
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: evaluation
-          path: |
-            results/gold_qa.json
-            app.png
-          if-no-files-found: ignore
+          python tests/eval/app_screenshot.py docs/app.png || { cat app.log; exit 1; }
+      - name: Save the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/gold_qa.json
+          [ ! -f docs/app.png ] || git add docs/app.png
+          git diff --cached --quiet || git commit -m "Save gold evaluation results"
+          git pull --rebase
+          git push
