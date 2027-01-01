@@ -22,8 +22,8 @@ required Ollama models on first run (`llama3.1:8b` + `nomic-embed-text`), and op
 in your browser at <http://localhost:8501>.
 
 Then, in the app: **upload your own** `.txt` / `.md` / `.pdf` files (or point the sidebar at
-a folder), click **Ingest**, and explore the graph and chat. No documents ship with the
-project — bring your own.
+a folder), click **Ingest**, and explore the graph and chat. To try it without your own files,
+use the sample notes in `ingest_docs_sample/`.
 
 <details>
 <summary>Manual setup (if you prefer not to use the launcher)</summary>
@@ -57,7 +57,7 @@ one grounded prompt → `Answerer` calls the LLM and returns the answer plus cit
 
 Fusing the graph with the vector store *before* the model sees anything is the intellectual
 core: it answers relationship questions spanning multiple documents ("who designed the GDPR
-framework that Acme adopted?") that plain vector RAG handles poorly.
+framework that Acme adopted?") that plain vector RAG can miss.
 
 ## Architecture
 
@@ -75,11 +75,19 @@ Deterministic plumbing is unit-tested with the LLM mocked; the AI behaviour is m
 against a fixed benchmark.
 
 ```bash
-pytest -v                     # unit tests (LLM mocked)
-python tests/eval/gold_qa.py  # gold Q&A evaluation — requires a live Ollama + a corpus
+pytest            # unit tests, with the LLM mocked
+./run_eval.sh     # gold Q&A evaluation, with the real models through Ollama
 ```
 
-The evaluation ingests a `corpus/` folder and runs a fixed set of questions (including
-multi-hop relationship questions) against a live model, printing PASS/FAIL per question and a
-final score. No corpus ships with the project, so create a `corpus/` folder with your own
-documents (matching the gold questions) before running the eval.
+The evaluation ingests 14 short documents about invented companies in
+[`tests/eval/corpus`](tests/eval/corpus) and asks 11 questions:
+
+- **6** that one document answers
+- **3** that need facts from two documents
+- **2** that the documents do not answer, where the right response is to say so
+
+Every question is asked with the knowledge graph and again with vector search only, so the
+result shows whether the graph helps. Answers and scores are saved to `results/gold_qa.json`.
+
+**No score is published yet.** This is also a small test that passes an answer if it contains
+the expected keyword, so treat any score as a check on the pipeline and not as a benchmark.

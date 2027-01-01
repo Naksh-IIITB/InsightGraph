@@ -6,7 +6,7 @@ They are intentionally separate from the app code and have not been ingested yet
 Suggested app folder path:
 
 ```text
-/Users/naksh/Documents/InsightGraph/ingest_docs_sample
+./ingest_docs_sample
 ```
 
 Files:
