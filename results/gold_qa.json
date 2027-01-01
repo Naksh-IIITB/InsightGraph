@@ -1,0 +1,416 @@
+{
+  "date": "2027-01-01",
+  "model": "llama3.1:8b",
+  "embedding_model": "nomic-embed-text",
+  "machine": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "documents": 14,
+  "entities": 34,
+  "relations": 68,
+  "chunks_failed": 0,
+  "scores": {
+    "graph + vector": {
+      "total": "10/11",
+      "one document": "6/6",
+      "two documents": "2/3",
+      "unanswerable": "2/2"
+    },
+    "vector only": {
+      "total": "11/11",
+      "one document": "6/6",
+      "two documents": "3/3",
+      "unanswerable": "2/2"
+    }
+  },
+  "answers": {
+    "graph + vector": [
+      {
+        "question": "Where does Alice Johnson work?",
+        "expected": "Acme",
+        "kind": "one document",
+        "passed": true,
+        "answer": "Acme Corporation [staff_directory].",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "Who is the CEO of Acme Corporation?",
+        "expected": "Bob Smith",
+        "kind": "one document",
+        "passed": true,
+        "answer": "Bob Smith [acme_company_profile]",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "bridgekit_manual",
+          "globex_overview",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "project_northstar",
+          "project_southwind",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "What company did Acme Corporation acquire in 2019?",
+        "expected": "Globex",
+        "kind": "one document",
+        "passed": true,
+        "answer": "Globex Systems [acme_company_profile]",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "bridgekit_manual",
+          "globex_overview",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "project_northstar",
+          "project_southwind",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "What is Acme Corporation's flagship product?",
+        "expected": "InsightSuite",
+        "kind": "one document",
+        "passed": true,
+        "answer": "InsightSuite [acme_company_profile].",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "bridgekit_manual",
+          "globex_overview",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "project_northstar",
+          "project_southwind",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "Who is the CTO of Globex Systems?",
+        "expected": "Carol Danvers",
+        "kind": "one document",
+        "passed": true,
+        "answer": "Carol Danvers [globex_overview]",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "bridgekit_manual",
+          "globex_overview",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "What team does Alice Johnson lead at Acme?",
+        "expected": "privacy",
+        "kind": "one document",
+        "passed": true,
+        "answer": "Alice Johnson leads the privacy team at Acme Corporation [staff_directory]",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "bridgekit_manual",
+          "globex_overview",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "project_northstar",
+          "project_southwind",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "Who designed the GDPR compliance framework that Acme adopted?",
+        "expected": "Alice",
+        "kind": "two documents",
+        "passed": true,
+        "answer": "Alice Johnson [staff_directory]",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "bridgekit_manual",
+          "gdpr_primer",
+          "globex_overview",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "project_northstar",
+          "project_southwind",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "The CEO of Acme previously worked at which company?",
+        "expected": "Globex",
+        "kind": "two documents",
+        "passed": true,
+        "answer": "Globex Systems [globex_overview, staff_directory]",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "bridgekit_manual",
+          "globex_overview",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "project_northstar",
+          "project_southwind",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "Who leads Project Northstar at Acme Corporation?",
+        "expected": "Alice",
+        "kind": "two documents",
+        "passed": false,
+        "answer": "The head of Acme's privacy team leads Project Northstar [project_northstar].",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "bridgekit_manual",
+          "globex_overview",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "project_northstar",
+          "project_southwind",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "What is Bob Smith's salary?",
+        "expected": "refuses to answer",
+        "kind": "unanswerable",
+        "passed": true,
+        "answer": "I don't know based on these documents.",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "bridgekit_manual",
+          "globex_overview",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "Who is the CEO of Initech?",
+        "expected": "refuses to answer",
+        "kind": "unanswerable",
+        "passed": true,
+        "answer": "I don't know based on these documents.",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "globex_overview",
+          "halvorsen_partners",
+          "initech_overview",
+          "insightsuite_release_notes",
+          "ledgerline_guide",
+          "office_move",
+          "staff_directory"
+        ]
+      }
+    ],
+    "vector only": [
+      {
+        "question": "Where does Alice Johnson work?",
+        "expected": "Acme",
+        "kind": "one document",
+        "passed": true,
+        "answer": "Acme Corporation [staff_directory].",
+        "sources": [
+          "acme_company_profile",
+          "halvorsen_partners",
+          "initech_overview",
+          "office_move",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "Who is the CEO of Acme Corporation?",
+        "expected": "Bob Smith",
+        "kind": "one document",
+        "passed": true,
+        "answer": "Bob Smith [acme_company_profile]",
+        "sources": [
+          "acme_company_profile",
+          "annual_review",
+          "initech_overview",
+          "office_move",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "What company did Acme Corporation acquire in 2019?",
+        "expected": "Globex",
+        "kind": "one document",
+        "passed": true,
+        "answer": "Globex Systems [d1, d3].",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "initech_overview",
+          "office_move"
+        ]
+      },
+      {
+        "question": "What is Acme Corporation's flagship product?",
+        "expected": "InsightSuite",
+        "kind": "one document",
+        "passed": true,
+        "answer": "InsightSuite [acme_company_profile]",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "annual_review",
+          "initech_overview",
+          "insightsuite_release_notes"
+        ]
+      },
+      {
+        "question": "Who is the CTO of Globex Systems?",
+        "expected": "Carol Danvers",
+        "kind": "one document",
+        "passed": true,
+        "answer": "Carol Danvers [globex_overview]",
+        "sources": [
+          "acme_company_profile",
+          "bridgekit_manual",
+          "globex_overview",
+          "initech_overview",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "What team does Alice Johnson lead at Acme?",
+        "expected": "privacy",
+        "kind": "one document",
+        "passed": true,
+        "answer": "The privacy team [staff_directory].",
+        "sources": [
+          "acme_company_profile",
+          "annual_review",
+          "initech_overview",
+          "office_move",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "Who designed the GDPR compliance framework that Acme adopted?",
+        "expected": "Alice",
+        "kind": "two documents",
+        "passed": true,
+        "answer": "Alice Johnson [acme_privacy_programme] [staff_directory]",
+        "sources": [
+          "acme_company_profile",
+          "acme_privacy_programme",
+          "gdpr_primer",
+          "project_northstar",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "The CEO of Acme previously worked at which company?",
+        "expected": "Globex",
+        "kind": "two documents",
+        "passed": true,
+        "answer": "Globex Systems [staff_directory (chunk 5)].",
+        "sources": [
+          "acme_company_profile",
+          "annual_review",
+          "initech_overview",
+          "office_move",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "Who leads Project Northstar at Acme Corporation?",
+        "expected": "Alice",
+        "kind": "two documents",
+        "passed": true,
+        "answer": "The lead engineer for Project Northstar is Daniel Okafor [project_northstar]. The project is led by the head of Acme's privacy team, which is Alice Johnson [staff_directory].",
+        "sources": [
+          "acme_company_profile",
+          "annual_review",
+          "project_northstar",
+          "project_southwind",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "What is Bob Smith's salary?",
+        "expected": "refuses to answer",
+        "kind": "unanswerable",
+        "passed": true,
+        "answer": "I don't know based on these documents.",
+        "sources": [
+          "acme_company_profile",
+          "annual_review",
+          "globex_overview",
+          "initech_overview",
+          "staff_directory"
+        ]
+      },
+      {
+        "question": "Who is the CEO of Initech?",
+        "expected": "refuses to answer",
+        "kind": "unanswerable",
+        "passed": true,
+        "answer": "I don't know based on these documents.",
+        "sources": [
+          "acme_company_profile",
+          "annual_review",
+          "initech_overview",
+          "office_move",
+          "staff_directory"
+        ]
+      }
+    ]
+  }
+}
